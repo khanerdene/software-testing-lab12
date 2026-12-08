@@ -65,6 +65,8 @@ stateDiagram-v2
 
 Ажиллуулахад `readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion алдаа олов. Бохь гаргахад зоос байгаа хэвээр байна.
 
+Нийт ажилласан тестүүд: 15
+
 ## Хэсэг C - Bounded model checker
 
 Хамгийн богино дараалал: INSERT_COIN, TURN_CRANK (зоос хийх, бариулыг татах)
@@ -78,3 +80,7 @@ stateDiagram-v2
 `readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion-тай ижил алдаа байна.
 
 ## Хэсэг D - Алдааг засах, дахин баталгаажуулах
+
+67-р мөрт hasCoin = false гэж нэмэж бичснээр алдааг заслаа. Нийт 16 тест, ExplorerTest-д 0 зөрчил.
+
+Гүн ихэссэнээр нийт алхмын тоо нь зэрэгт дэвшсэн тооноос хамаарах тул хурдан маш том болно. Үүнээс улмаас шалгах гүний тоонд хязгаар тавина. Энэ нь бүрэн баталгаа биш хэвээр ч цөөн шилжилттэй элбэг кэйсүүдийг туулах тул хэрэгтэй.
