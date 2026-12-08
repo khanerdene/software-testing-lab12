@@ -77,3 +77,4 @@ stateDiagram-v2
 
 `readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion-тай ижил алдаа байна.
 
+## Хэсэг D - Алдааг засах, дахин баталгаажуулах
