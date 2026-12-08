@@ -66,3 +66,14 @@ stateDiagram-v2
 Ажиллуулахад `readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion алдаа олов. Бохь гаргахад зоос байгаа хэвээр байна.
 
 ## Хэсэг C - Bounded model checker
+
+Хамгийн богино дараалал: INSERT_COIN, TURN_CRANK (зоос хийх, бариулыг татах)
+
+Анхны бохийн тоо: 1
+
+Зөрчсөн инвариант I3: hasCoin бол заавал state == READY
+
+Машиний сүүлчийн төлөв: state=SOLD_OUT, gumballs=0, hasCoin=true
+
+`readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion-тай ижил алдаа байна.
+
