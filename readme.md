@@ -32,8 +32,8 @@ stateDiagram-v2
 
     READY --> READY : insertCoin / (false)
     READY --> IDLE : ejectCoin / hasCoin = false (true)
-    READY --> IDLE : turnCrank [gumballs > 0] / dispensed++, hasCoin = false (true)
-    READY --> SOLD_OUT : turnCrank [gumballs == 0] / dispensed++, hasCoin = false (true)
+    READY --> IDLE : turnCrank [gumballs > 1] / dispensed++, hasCoin = false (true)
+    READY --> SOLD_OUT : turnCrank [gumballs == 1] / dispensed++, hasCoin = false (true)
     READY --> READY : refill(n) [n > 0] / gumballs += n (true)
 
     SOLD_OUT --> SOLD_OUT : insertCoin / (false)
@@ -54,8 +54,8 @@ stateDiagram-v2
 |6  |IDLE|refill(n)|n > 0|IDLE|refillInOtherStatesKeepsStateAndAddsStock()|
 |7  |READY|insertCoin| - |READY|readyInsertCoinIsIgnored()|
 |8  |READY|ejectCoin| - |IDLE| readyEjectCoinMovesToIdle()|
-|9  |READY|turnCrank|gumballs > 0|IDLE| readyTurnCrankWithStockLeftMovesToIdle()|
-|10 |READY|turnCrank|gumballs == 0|SOLD_OUT|readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()|
+|9  |READY|turnCrank|gumballs - 1 > 0|IDLE| readyTurnCrankWithStockLeftMovesToIdle()|
+|10 |READY|turnCrank|gumballs - 1 == 0|SOLD_OUT|readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()|
 |11 |READY|refill(n)|n > 0|READY|refillInOtherStatesKeepsStateAndAddsStock()|
 |12 |SOLD_OUT|insertCoin| - |SOLD_OUT| soldOutInsertCoinIsIgnored()|
 |13 |SOLD_OUT|ejectCoin| - |SOLD_OUT|soldOutEjectCoinIsIgnored()|
