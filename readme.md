@@ -18,6 +18,8 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
 ```
 
+
+## Хэсэг A - State диаграм
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE : new GumballMachine(n) [n > 0]
@@ -40,3 +42,27 @@ stateDiagram-v2
     SOLD_OUT --> IDLE : refill(n) [n > 0] / gumballs += n (true)
     SOLD_OUT --> SOLD_OUT : refill(n) [n <= 0] / (false)
 ```
+
+## Хэсэг B - Шилжилтийн хүснэгт, тестүүд
+|Тоо|Эх төлөв|Event|Guard|Очих төлөв|Тестийн нэр|
+|:-:|--------|-----|-----|----------|-----------|
+|1  |(эхлэл)|insertCoin| - |IDLE|constructorsPreserveInitialStateAndValidation()|
+|2  |(эхлэл)|ejectCoin| - |SOLD_OUT|constructorsPreserveInitialStateAndValidation()|
+|3  |IDLE|insertCoin| - |READY| idleInsertCoinMovesToReady()|
+|4  |IDLE|ejectCoin| - |IDLE| idleEjectCoinIsIgnored()|
+|5  |IDLE|turnCrank| - |IDLE|idleTurnCrankIsIgnored()|
+|6  |IDLE|refill(n)|n > 0|IDLE|refillInOtherStatesKeepsStateAndAddsStock()|
+|7  |READY|insertCoin| - |READY|readyInsertCoinIsIgnored()|
+|8  |READY|ejectCoin| - |IDLE| readyEjectCoinMovesToIdle()|
+|9  |READY|turnCrank|gumballs > 0|IDLE| readyTurnCrankWithStockLeftMovesToIdle()|
+|10 |READY|turnCrank|gumballs == 0|SOLD_OUT|readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()|
+|11 |READY|refill(n)|n > 0|READY|refillInOtherStatesKeepsStateAndAddsStock()|
+|12 |SOLD_OUT|insertCoin| - |SOLD_OUT| soldOutInsertCoinIsIgnored()|
+|13 |SOLD_OUT|ejectCoin| - |SOLD_OUT|soldOutEjectCoinIsIgnored()|
+|14 |SOLD_OUT|turnCrank| - |SOLD_OUT|soldOutTurnCrankIsIgnored()|
+|15 |SOLD_OUT|refill(n)|n > 0|IDLE|refillMovesSoldOutToIdleWhenAmountIsPositive()|
+|16 |SOLD_OUT|refill(n)|n <= 0|SOLD_OUT|refillWithNonPositiveAmountIsIgnored()|
+
+Ажиллуулахад `readyTurnCrankOnLastGumballMovesToSoldOutAndClearsCoin()` тестийн `assertFalse(machine.hasCoin());` аssertion алдаа олов. Бохь гаргахад зоос байгаа хэвээр байна.
+
+## Хэсэг C - Bounded model checker
